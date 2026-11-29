@@ -1,40 +1,14 @@
-# TKPHOTO: 背景静默拍照自动化脚本
+# Windows 定时摄像头采集
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green.svg)
-![OS](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)
-![License](https://img.shields.io/badge/License-MIT-purple.svg)
+用 Python 和 OpenCV 做定时图像采集，将图片按时间戳存入本地，并通过日志记录采集成功或异常。适用于自有或经许可的设备和场地。
 
-本项目是一个基于 Python 开发的静默后台监控工具，专门用于在 Windows 环境下实现自动化的定时拍照与日志记录。
+**Python · OpenCV · Windows**
 
-## 技术概述
+| 文件 | 内容 |
+| --- | --- |
+| [TKPHOTO.pyw](TKPHOTO.pyw) | 摄像头采集、定时循环、文件写入和异常处理 |
+| [TKCARE.md](TKCARE.md) | 项目说明与维护笔记 |
 
-TKPHOTO 的核心逻辑基于“第一性原理”构建，旨在解决后台程序在系统进入省电模式或屏幕关闭时无法持续工作的痛点。
+## 阅读方式
 
-### 核心功能
-
-- **Windows 系统状态干预**：利用 `ctypes` 调用 Windows 内核 API（`SetThreadExecutionState`），强制系统在屏幕关闭的情况下依然保持后台计算任务运行，防止程序进入挂起状态。
-- **硬件预热机制**：针对摄像头硬件初始化延迟问题，设计了 2 秒的预热等待时间，确保传感器完成自动对焦和环境光补偿，避免生成曝光不足或全黑的无效图像。
-- **自动化循环监控**：程序以 600 秒（10 分钟）为固定周期进行静默抓拍。
-- **结构化日志系统**：内置完整的错误捕获与日志记录模块，所有执行成功或异常信息均记录在 `log/run.log` 中。
-
-## 环境要求
-
-在运行此程序前，请确保你的 Windows 系统已安装以下环境：
-
-bash
-pip install opencv-python
-
-目录结构说明
-程序启动后会自动检测并创建以下工作目录：
-
-/hidden_captures: 存放所有按时间戳命名的 .jpg 图像文件。
-
-/log: 存放 run.log 执行日志文件。
-
-参数配置
-你可以根据实际需求修改脚本顶部的常量：
-
-INTERVAL: 拍照间隔时间（秒），默认 600。
-
-SAVE_PATH: 图像保存路径。
+从采集函数看设备初始化、首帧等候、保存与设备释放，再看定时循环如何记录结果。单次采集失败时，日志可用于区分设备不可用与图像保存异常。
